@@ -1,143 +1,137 @@
-<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>Unitech PCB – แบบสำรวจการเข้างานวันหยุด 4–7 ธ.ค. 2026</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แบบสำรวจการเข้างาน 4–7 ธ.ค. · UNITECH PCB</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f1faf3;--card:#fff;--tx:#1f2d24;--pri:#3f9b5e;--soft:#dff3e5;--ln:#cfe6d6;--w:#2e9e62;--n:#c9677f;--l:#e0a33a;--p:#9aa3ad;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14211a;--card:#1d2d23;--tx:#e8f3ec;--soft:#27402f;--ln:#34503c}}
-body.ad{--bg:#fff5f8;--pri:#d9547f;--soft:#fde3ec;--ln:#f4cddb}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body.ad{--bg:#2a1820;--card:#38222c;--soft:#4a2b38;--ln:#5c3646}}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Sarabun","Noto Sans Thai","Noto Sans TC","Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif}
-.wrap{max-width:1100px;margin:auto;padding:16px}.sv .wrap{max-width:560px}
-header{background:var(--pri);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px}header h1{margin:0;font-size:19px}header p{margin:4px 0 0;opacity:.9;font-size:13px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
-h2{font-size:15px;margin:0 0 8px;color:var(--pri)}
-input,select,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx)}
-button{background:var(--pri);color:#fff;border:0;cursor:pointer}button.o{background:var(--card);color:var(--tx);border:1px solid var(--ln)}button.on{background:var(--pri);color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1;min-width:140px}
-.msg{margin-top:8px;font-size:14px}.err{color:var(--n)}.ok{color:var(--w)}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px}.info b{color:var(--pri)}
-.day{border-top:1px solid var(--ln);padding:10px 0}.day>div:first-child{font-weight:600;margin-bottom:6px}.day .row button{flex:1}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}.kpi div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px}.kpi b{font-size:24px;display:block;color:var(--pri)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}th{background:var(--soft)}th:first-child,td:first-child{text-align:left}
-a.lk{color:var(--pri);font-weight:600;cursor:pointer;text-decoration:underline}small{opacity:.65}
-.bar{display:flex;height:10px;min-width:90px;border-radius:5px;overflow:hidden;background:var(--soft)}.bar i{display:block}
-#md{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#md>div{background:var(--card);border-radius:14px;padding:14px;max-width:720px;width:100%;max-height:80vh;overflow:auto}
-.ann p{margin:6px 0;font-size:14px}.ann b{color:var(--pri);font-size:12px;display:block}
-footer{text-align:center;font-size:12px;opacity:.7;margin-top:10px}footer a{color:var(--pri)}
-</style></head><body><div id="app">กำลังโหลด…</div><div id="md"></div>
+:root{--bg:#f1f9f3;--card:#fff;--ink:#1f3b2b;--mut:#5f7d6b;--g:#b9e4c6;--g2:#3f9d63;--soft:#e3f4e8;--line:#cfe8d7;--err:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#16231b;--card:#1f3127;--ink:#e6f5eb;--mut:#a7c4b2;--g:#2f6b45;--g2:#6fcf93;--soft:#27402f;--line:#33503d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Sarabun","Noto Sans Thai","Noto Sans Myanmar",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#app{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:2px 0 6px}h2{font-size:16px;margin:8px 0}
+.hd{background:linear-gradient(135deg,var(--g),var(--soft));border-radius:16px;padding:16px;margin-bottom:12px}
+.hd p{margin:2px 0;color:var(--mut)}
+.co{font-size:12px;letter-spacing:.5px;color:var(--mut);margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card p{margin:4px 0}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--g);border-radius:10px;padding:10px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--g2);outline-offset:1px}
+button{font:inherit;background:var(--g2);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+button.g{background:var(--soft);color:var(--ink);border:1px solid var(--g)}
+button:disabled{opacity:.6;cursor:wait}
+.idrow{display:flex;gap:8px}.idrow input{flex:1}
+.info{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.info span{color:var(--mut)}
+.day{padding:10px 0;border-bottom:1px dashed var(--line)}
+.day:last-of-type{border-bottom:0}
+.day b{display:block}.day small{color:var(--mut);display:block;margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;background:var(--soft);border:1px solid var(--g);border-radius:20px;padding:0 8px;margin-left:6px;color:var(--g2)}
+.msg{min-height:1.4em;margin-top:8px}.msg.e{color:var(--err)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ok{font-size:40px;text-align:center;margin:0}
+.lnk{background:none;border:0;color:var(--g2);padding:0;text-decoration:underline;font-size:14px}
+</style></head><body><div id="app"></div>
 <script>
-const DAYS=[["d4","ศุกร์ 4 ธ.ค.","04-Dec-2026"],["d5","เสาร์ 5 ธ.ค.","05-Dec-2026"],["d6","อาทิตย์ 6 ธ.ค.","06-Dec-2026"],["d7","จันทร์ 7 ธ.ค.","07-Dec-2026"]];
-const ST={work:"ทำงาน",no:"ไม่ทำงาน",leave:"ลา",pending:"ยังไม่ตอบ"},COL={work:"--w",no:"--n",leave:"--l",pending:"--p"};
-const LV=["ลาพักร้อน","ลากิจ","ลาป่วย","อื่น ๆ"];
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let db=null,roster=[],resp={},unsubs=[];
-/* >>> วางค่า firebaseConfig ของคุณตรงนี้ (แทนที่ค่าว่าง) <<< */
-const FB={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
-try{if(FB.projectId){firebase.initializeApp(FB);const fs=firebase.firestore();
-db={doc:p=>{const r=fs.doc(p);return{get:async()=>{const x=await r.get();return{exists:x.exists,data:()=>x.data()}},set:d=>r.set(d),delete:()=>r.delete()}},
-collection:p=>({onSnapshot:(n,e)=>fs.collection(p).onSnapshot(x=>n({docs:x.docs.map(d=>({id:d.id,data:()=>d.data()}))}),e)})}}}catch(e){}
-route();
-addEventListener("hashchange",route);
-function route(){unsubs.forEach(u=>u());unsubs=[];$("#md").style.display="none";watch(location.hash==="#admin"||location.hash==="#manage");
- if(!db){$("#app").innerHTML='<div class=wrap><div class=card>ยังไม่ได้ตั้งค่าฐานข้อมูล (Firebase) หรือเชื่อมต่อไม่ได้ กรุณาติดต่อ HR</div></div>';return}
- location.hash==="#admin"?gate(dash):location.hash==="#manage"?gate(manage,1):survey()}
+/* ===== ตั้งค่า: วาง Web app URL ของ Apps Script ที่นี่ ===== */
+const API='PASTE_WEB_APP_URL_HERE';
 
-/* ---------- HR bilingual 繁中 / EN ---------- */
-const EX={"รหัส":"員工編號 / ID","ชื่อ":"姓名 / Name","แผนก":"部門 / Department","หน่วยงาน":"單位 / Section","ประเภท":"類型 / Type","ประเภทพนักงาน":"員工類別 / Employee type","DL/IDL":"直接/間接 DL/IDL","DL / IDL":"直接/間接 DL / IDL","กะ":"班別 / Shift","สถานะ":"狀態 / Status","วันที่":"日期 / Date","รวม":"總計 / Total","ทำงาน":"上班 / Working","ไม่ทำงาน":"不上班 / Not working","ลา":"請假 / Leave","ยังไม่ตอบ":"未填 / Pending","ตอบแล้ว":"已填 / Submitted","รูปแบบ":"出勤方式 / Pattern","จำนวน":"人數 / Count","ประเภทการลา":"假別 / Leave type","ปิด":"關閉 / Close","แก้ไข":"編輯 / Edit","ลบ":"刪除 / Delete","บันทึก":"儲存 / Save","บันทึกแล้ว":"已儲存 / Saved","ไม่ระบุ":"未指定 / Not specified","ลาพักร้อน":"特休 / Annual leave","ลากิจ":"事假 / Personal leave","ลาป่วย":"病假 / Sick leave","อื่น ๆ":"其他 / Other","พนักงานทั้งหมด":"員工總數 / Total employees","ส่งออก Excel":"匯出 Excel / Export Excel","เข้าสู่ระบบ":"登入 / Login","กรุณากรอกรหัสและชื่อ":"請填寫編號與姓名 / Please enter ID and name","ค้นหารหัส / ชื่อ":"搜尋編號／姓名 / Search ID / name","ค้นหารหัส":"搜尋編號 / Search ID","แผนก: ทั้งหมด":"部門：全部 / Department: All","กะ: ทั้งหมด":"班別：全部 / Shift: All","ประเภทพนักงาน: ทั้งหมด":"員工類別：全部 / Type: All","DL / IDL: ทั้งหมด":"直接/間接：全部 / DL / IDL: All","ไปหน้า Dashboard":"前往儀表板 / Go to Dashboard","หน้าแบบสำรวจ":"問卷頁面 / Survey page","กลับหน้าแบบสำรวจ":"返回問卷頁面 / Back to survey"};
-const SB=[[/Management Dashboard · การเข้างานวันหยุด 4–7 ธ\.ค\. 2026/,"管理儀表板 · 假日出勤 12/4–12/7 / Management Dashboard · Holiday Attendance 4–7 Dec 2026"],[/ข้อมูลอัปเดตอัตโนมัติเมื่อพนักงานกดบันทึก/,"員工送出後資料自動更新 / Updates automatically when employees submit"],[/จัดการข้อมูลพนักงาน( \(Data Management\))?/g,"員工資料管理 / Employee Data Management"],[/ข้อมูลต้นทางจาก HR · ใช้ตรวจสิทธิ์การกรอกแบบสำรวจ/,"HR 來源資料 · 用於驗證填寫資格 / Source data from HR · used to verify who may respond"],[/นำเข้าจากไฟล์ Excel \/ CSV/,"從 Excel / CSV 匯入 / Import from Excel / CSV"],[/โหลดข้อมูลตัวอย่าง 40 คน/,"載入 40 筆範例資料 / Load 40 sample records"],[/^คอลัมน์:/,"欄位 / Columns:"],[/เพิ่ม \/ แก้ไขพนักงาน \(รหัสเดิม = แก้ไขทับ\)/,"新增 / 編輯員工（編號相同＝覆蓋）/ Add / Edit employee (same ID = overwrite)"],[/พนักงานในระบบ (\d+) คน/,"系統內員工 $1 人 / Employees in system: $1"],[/รายชื่อพนักงาน \((\d+)\)/,"員工名單 ($1) / Employee list ($1)"],[/Pending Survey \/ Not Submitted \((\d+)\)/,"未填問卷 ($1) / Pending Survey / Not Submitted ($1)"],[/Type × Shift \(ทำงาน \/ ทั้งหมด\)/,"類型 × 班別（上班／總數）/ Type × Shift (Working / Total)"],[/Daily Workforce Summary/,"每日人力彙總 / Daily Workforce Summary"],[/Shift Summary/,"班別彙總 / Shift Summary"],[/DL \/ IDL Summary/,"直接/間接人員彙總 / DL / IDL Summary"],[/Department Summary/,"部門彙總 / Department Summary"],[/Working Breakdown/,"出勤明細 / Working Breakdown"],[/Leave Type Breakdown/,"假別明細 / Leave Type Breakdown"],[/^ทำงาน \(/,"上班 / Working ("],[/ศุกร์ 4 ธ\.ค\./g,"12/4 (五) Fri"],[/เสาร์ 5 ธ\.ค\./g,"12/5 (六) Sat"],[/อาทิตย์ 6 ธ\.ค\./g,"12/6 (日) Sun"],[/จันทร์ 7 ธ\.ค\./g,"12/7 (一) Mon"],[/นำเข้าสำเร็จ (\d+) รายการ/,"匯入成功 $1 筆 / Imported $1 records"],[/กำลังนำเข้า (\d+) รายการ…/,"匯入中 $1 筆… / Importing $1 records…"],[/นำเข้าไม่สำเร็จ \(ต้องมีสิทธิ์ผู้ดูแล\)/,"匯入失敗（需管理權限）/ Import failed (admin rights required)"],[/บันทึกไม่สำเร็จ \(ต้องมีสิทธิ์ผู้ดูแล\)/,"儲存失敗（需管理權限）/ Save failed (admin rights required)"],[/ลบไม่สำเร็จ \(ต้องมีสิทธิ์ผู้ดูแล\)/,"刪除失敗（需管理權限）/ Delete failed (admin rights required)"],[/^รหัสไม่ถูกต้อง$/,"代碼錯誤 / Incorrect code"],[/Admin Access Code/,"管理員代碼 / Admin Access Code"],[/^HR \/ Management Dashboard$/,"HR 管理儀表板 / HR / Management Dashboard"]];
-const CJK=/[\u4e00-\u9fff]/;
-function trn(s){const k=s.trim();if(EX[k])return s.replace(k,EX[k]);let o=s;for(const[r,v]of SB)o=o.replace(r,v);return o}
-function tr(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{const v=n.nodeValue;if(v.trim()&&!CJK.test(v)){const o=trn(v);if(o!==v)n.nodeValue=o}});root.querySelectorAll("[placeholder]").forEach(e=>{const p=e.placeholder;if(!CJK.test(p)){const o=trn(p);if(o!==p)e.placeholder=o}})}
-let ob=null;function watch(on){ob?.disconnect();ob=null;if(!on)return;const O={childList:true,subtree:true,characterData:true};ob=new MutationObserver(()=>{ob.disconnect();tr($("#app"));tr($("#md"));ob.observe(document.body,O)});ob.observe(document.body,O)}
-/* ---------- SURVEY ---------- */
-function survey(){document.body.className="sv";
-$("#app").innerHTML=`<div class=wrap><header><h1>แบบสำรวจความประสงค์ในการทำงานวันหยุด</h1><p>Unitech PCB (Thailand) Co., Ltd. · 4–7 ธันวาคม 2026</p></header>
-<div class="card ann"><p lang=th><b>ไทย</b>ขอความร่วมมือพนักงานทุกท่านกรอกแบบสำรวจความประสงค์ในการปฏิบัติงานช่วงวันหยุด ระหว่างวันที่ 4–7 ธันวาคม 2026 เพื่อให้บริษัทสามารถรวบรวมข้อมูลและวางแผนกำลังคนได้อย่างเหมาะสม</p><p lang=zh-Hant><b>中文</b>懇請全體員工填寫 2026 年 12 月 4 日至 7 日假期期間之出勤意願調查，以便公司彙整資料並妥善規劃人力。</p><p lang=my><b>မြန်မာ</b>ဝန်ထမ်းအားလုံးအား ၂၀၂၆ ခုနှစ် ဒီဇင်ဘာလ ၄ ရက်မှ ၇ ရက်အထိ အားလပ်ရက်ကာလအတွင်း အလုပ်လုပ်လိုမှု စစ်တမ်းကို ဖြည့်သွင်းပေးကြရန် ပူးပေါင်းဆောင်ရွက်ပေးကြပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ ကုမ္ပဏီအနေဖြင့် အချက်အလက်များကို စုစည်း၍ လုပ်သားအင်အားကို သင့်လျော်စွာ စီစဉ်နိုင်ရန် ဖြစ်ပါသည်။</p></div>
-<div class=card><label>รหัสพนักงาน (Employee ID)</label><div class=row><input id=eid placeholder="กรอกรหัสพนักงาน" autocomplete=off><button id=go>ตรวจสอบ</button></div><div id=msg class=msg></div></div><div id=form></div><footer><a href="#admin">สำหรับ HR</a></footer></div>`;
-const run=async()=>{const id=$("#eid").value.trim(),m=$("#msg");$("#form").innerHTML="";if(!id)return;m.className="msg";m.textContent="กำลังตรวจสอบ…";
- try{const s=await db.doc("roster/"+id).get();if(!s.exists){m.className="msg err";m.textContent="ไม่พบรหัสพนักงานนี้ในระบบ กรุณาตรวจสอบหรือติดต่อ HR";return}
- const emp=s.data(),r=(await db.doc("responses/"+id).get()).data();m.textContent=r?"คุณเคยตอบแล้ว สามารถแก้ไขและบันทึกใหม่ได้":"";form(emp,{...(r?.days||{})},{...(r?.lv||{})})}
- catch(e){m.className="msg err";m.textContent="เกิดข้อผิดพลาด กรุณาลองใหม่"}};
-$("#go").onclick=run;$("#eid").onkeydown=e=>e.key==="Enter"&&run()}
-function form(emp,ans,lv){
-$("#form").innerHTML=`<div class=card><h2>ข้อมูลพนักงาน</h2><div class=info><span><b>รหัส</b> ${esc(emp.id)}</span><span><b>ชื่อ</b> ${esc(emp.name)}</span><span><b>แผนก</b> ${esc(emp.dept)}</span><span><b>กะ</b> ${esc(emp.shift)}</span></div></div>
-<div class=card><h2>ความประสงค์ในการเข้างาน</h2>${DAYS.map(([d,l])=>`<div class=day><div>${l} 2026</div><div class=row>${["work","no","leave"].map(v=>`<button class="o ${ans[d]===v?"on":""}" data-d=${d} data-v=${v}>${ST[v]}</button>`).join("")}</div>${ans[d]==="leave"?`<select data-lv=${d} style="margin-top:6px;width:100%"><option value="">ประเภทการลา (ไม่ระบุ)</option>${LV.map(x=>`<option ${lv[d]===x?"selected":""}>${x}</option>`).join("")}</select>`:""}</div>`).join("")}
-<button id=save style="width:100%;margin-top:8px">บันทึก (Save)</button><div id=sm class=msg></div></div>`;
-document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ans[b.dataset.d]=b.dataset.v;form(emp,ans,lv)});
-document.querySelectorAll("[data-lv]").forEach(s=>s.onchange=()=>lv[s.dataset.lv]=s.value);
-$("#save").onclick=async()=>{const m=$("#sm");if(DAYS.some(([d])=>!ans[d])){m.className="msg err";m.textContent="กรุณาเลือกให้ครบทุกวัน";return}
- const L={};DAYS.forEach(([d])=>{if(ans[d]==="leave"&&lv[d])L[d]=lv[d]});const ts=new Date().toISOString(),data={id:emp.id,days:ans,lv:L,ts};
- try{await db.doc("responses/"+emp.id).set(data);await db.doc("responseLog/"+emp.id+"-"+Date.now()).set(data);m.className="msg ok";m.textContent="บันทึกเรียบร้อยแล้ว ขอบคุณค่ะ/ครับ"}catch(e){m.className="msg err";m.textContent="บันทึกไม่สำเร็จ กรุณาลองใหม่"}}}
+const $=s=>document.querySelector(s);
+const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=(th,zh,my)=>`${th}<br><small>${zh}</small><br><small>${my}</small>`;
+const DAYS=[
+  {d:'2026-12-04',th:'ศุกร์ 4 ธ.ค. 2569',zh:'12/4（五）',my:'ဒီဇင်ဘာ ၄ (သောကြာ)'},
+  {d:'2026-12-05',th:'เสาร์ 5 ธ.ค. 2569',zh:'12/5（六）',my:'ဒီဇင်ဘာ ၅ (စနေ)',tag:'วันพ่อแห่งชาติ · 泰國父親節'},
+  {d:'2026-12-06',th:'อาทิตย์ 6 ธ.ค. 2569',zh:'12/6（日）',my:'ဒီဇင်ဘာ ၆ (တနင်္ဂနွေ)'},
+  {d:'2026-12-07',th:'จันทร์ 7 ธ.ค. 2569',zh:'12/7（一）',my:'ဒီဇင်ဘာ ၇ (တနင်္လာ)'}
+];
+const OPT={
+  work:['มาทำงานปกติ','正常出勤','ပုံမှန်အလုပ်လာမည်'],
+  ot:['ประสงค์มาทำงานในวันหยุด','願意於假日出勤','အားလပ်ရက်တွင် အလုပ်လာလိုပါသည်'],
+  off:['ไม่ประสงค์มาทำงาน (หยุดตามวันหยุด)','不願出勤（休假日休息）','အလုပ်မလာလိုပါ (အားလပ်ရက်နားမည်)'],
+  weekly:['วันหยุดประจำสัปดาห์','例假日','အပတ်စဉ်ရက်ပိတ်'],
+  annual:['ลาพักร้อน','特別休假','နှစ်ပတ်လည်ခွင့်'],
+  personal:['ลากิจ','事假','ကိစ္စရှိခွင့်'],
+  unpaid:['ลาไม่รับค่าจ้าง','無薪假','လစာမဲ့ခွင့်']
+};
+const lab=k=>OPT[k]?OPT[k].join(' / '):'';
+let EMP=null,OLD={},REM='',LAST='';
 
-/* ---------- ADMIN ---------- */
-function gate(nx,m){document.body.className="ad";
-$("#app").innerHTML=`<div class=wrap style="max-width:420px"><header><h1>${m?"จัดการข้อมูลพนักงาน (Data Management)":"HR / Management Dashboard"}</h1><p>Unitech PCB (Thailand)</p></header><div class=card><label>Admin Access Code</label><div class=row><input id=ac type=password><button id=ok>เข้าสู่ระบบ</button></div><div id=gm class="msg err"></div></div><footer><a href="#">กลับหน้าแบบสำรวจ</a></footer></div>`;
-const go=()=>$("#ac").value==="Unitech_PCB"?nx():$("#gm").textContent="รหัสไม่ถูกต้อง";$("#ok").onclick=go;$("#ac").onkeydown=e=>e.key==="Enter"&&go()}
-let f={d:"d4",dept:"",shift:"",type:"",dl:"",q:""},L=[];
-function dash(){
-$("#app").innerHTML=`<div class=wrap><header><h1>Management Dashboard · การเข้างานวันหยุด 4–7 ธ.ค. 2026</h1><p>ข้อมูลอัปเดตอัตโนมัติเมื่อพนักงานกดบันทึก</p></header>
-<div class=card><div class=row id=days>${DAYS.map(([d,l])=>`<button class=o data-d=${d}>${l}</button>`).join("")}<span style=flex:1></span><button id=ex>ส่งออก Excel</button></div>
-<div class=row style="margin-top:8px"><input id=fq placeholder="ค้นหารหัส / ชื่อ"><select id=fdept></select><select id=fshift></select><select id=ftype></select><select id=fdl></select></div></div><div id=out></div>
-<footer><a href="#manage">จัดการข้อมูลพนักงาน</a> · <a href="#">หน้าแบบสำรวจ</a></footer></div>`;
-document.querySelectorAll("#days [data-d]").forEach(b=>b.onclick=()=>{f.d=b.dataset.d;render()});
-$("#fq").oninput=e=>{f.q=e.target.value;render()};
-[["dept","fdept"],["shift","fshift"],["type","ftype"],["dl","fdl"]].forEach(([k,i])=>$("#"+i).onchange=e=>{f[k]=e.target.value;render()});
-$("#ex").onclick=exp;
-unsubs.push(db.collection("roster").onSnapshot(s=>{roster=s.docs.map(d=>d.data());opts();render()}),db.collection("responses").onSnapshot(s=>{resp={};s.docs.forEach(d=>resp[d.id]=d.data());render()}));render()}
-function manage(){let mq="";const K=["id","name","dept","section","type","dl","shift"];
-$("#app").innerHTML=`<div class=wrap><header><h1>จัดการข้อมูลพนักงาน</h1><p>ข้อมูลต้นทางจาก HR · ใช้ตรวจสิทธิ์การกรอกแบบสำรวจ</p></header>
-<div class=card><h2>นำเข้าจากไฟล์ Excel / CSV</h2><div class=row><input type=file id=fi accept=".xlsx,.xls,.csv"><button class=o id=demo>โหลดข้อมูลตัวอย่าง 40 คน</button></div><div class=msg id=im>คอลัมน์: Employee ID, Employee Name, Department, Section, Employee Type, DL / IDL, Shift</div></div>
-<div class=card><h2>เพิ่ม / แก้ไขพนักงาน (รหัสเดิม = แก้ไขทับ)</h2><div class=row>${[["id","รหัส"],["name","ชื่อ"],["dept","แผนก"],["section","หน่วยงาน"],["type","ประเภทพนักงาน"],["dl","DL / IDL"],["shift","กะ"]].map(([k,t])=>`<input id=m_${k} placeholder="${t}">`).join("")}<button id=sv>บันทึก</button></div></div>
-<div class=card><div class=row><h2 id=cnt style="flex:1"></h2><input id=mq placeholder="ค้นหารหัส / ชื่อ"></div><div class=sc style="max-height:480px;overflow:auto" id=ml></div></div><footer><a href="#admin">ไปหน้า Dashboard</a> · <a href="#">หน้าแบบสำรวจ</a></footer></div>`;
-const draw=()=>{const q=mq.toLowerCase(),es=roster.filter(e=>!q||(e.id+e.name).toLowerCase().includes(q)).sort((a,b)=>a.id>b.id?1:-1);
-$("#cnt").textContent="พนักงานในระบบ "+roster.length+" คน";
-$("#ml").innerHTML=`<table><tr><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th>หน่วยงาน</th><th>ประเภท</th><th>DL/IDL</th><th>กะ</th><th></th></tr>${es.map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.name)}</td><td>${esc(e.dept)}</td><td>${esc(e.section)}</td><td>${esc(e.type)}</td><td>${esc(e.dl)}</td><td>${esc(e.shift)}</td><td><a class=lk data-e="${esc(e.id)}">แก้ไข</a> · <a class=lk data-x="${esc(e.id)}">ลบ</a></td></tr>`).join("")}</table>`;
-document.querySelectorAll("#ml [data-e]").forEach(a=>a.onclick=()=>{const e=roster.find(x=>x.id===a.dataset.e);K.forEach(k=>$("#m_"+k).value=e[k]||"");scrollTo(0,0)});
-document.querySelectorAll("#ml [data-x]").forEach(a=>a.onclick=async()=>{if(confirm("ลบพนักงานรหัส "+a.dataset.x+" ?"))try{await db.doc("roster/"+a.dataset.x).delete()}catch(e){$("#im").textContent="ลบไม่สำเร็จ (ต้องมีสิทธิ์ผู้ดูแล)"}})};
-$("#sv").onclick=async()=>{const x={};K.forEach(k=>x[k]=$("#m_"+k).value.trim());if(!x.id||!x.name){$("#im").textContent="กรุณากรอกรหัสและชื่อ";return}
-try{await db.doc("roster/"+x.id).set(x);K.forEach(k=>$("#m_"+k).value="");$("#im").textContent="บันทึกแล้ว"}catch(e){$("#im").textContent="บันทึกไม่สำเร็จ (ต้องมีสิทธิ์ผู้ดูแล)"}};
-$("#fi").onchange=e=>e.target.files[0]&&imp(e.target.files[0]);$("#demo").onclick=demo;$("#mq").oninput=e=>{mq=e.target.value;draw()};
-unsubs.push(db.collection("roster").onSnapshot(s=>{roster=s.docs.map(d=>d.data());draw()}));draw()}
-function opts(){[["dept","fdept","แผนก"],["shift","fshift","กะ"],["type","ftype","ประเภทพนักงาน"],["dl","fdl","DL / IDL"]].forEach(([k,i,t])=>{const v=[...new Set(roster.map(e=>e[k]).filter(Boolean))].sort();$("#"+i).innerHTML=`<option value="">${t}: ทั้งหมด</option>`+v.map(x=>`<option ${f[k]===x?"selected":""}>${esc(x)}</option>`).join("")})}
-const stat=(e,d)=>resp[e.id]?.days?.[d]||"pending";
-const cnt=(es,d)=>{const c={work:[],no:[],leave:[],pending:[]};es.forEach(e=>c[stat(e,d)].push(e));return c};
-const cell=(es,t)=>`<td><a class=lk data-i="${L.push(es)-1}">${es.length}</a> <small>${t?Math.round(es.length/t*100):0}%</small></td>`;
-const bar=(c,t)=>`<div class=bar>${["work","no","leave","pending"].map(s=>`<i style="width:${t?c[s].length/t*100:0}%;background:var(${COL[s]})"></i>`).join("")}</div>`;
-function tbl(first,groups){return `<div class=sc><table><tr><th>${first}</th><th>รวม</th><th>ทำงาน</th><th>ไม่ทำงาน</th><th>ลา</th><th>ยังไม่ตอบ</th><th></th></tr>${groups.map(([k,es,d])=>{const c=cnt(es,d||f.d),t=es.length;return `<tr><td>${esc(k)}</td>${cell(es,t)}${["work","no","leave","pending"].map(s=>cell(c[s],t)).join("")}<td>${bar(c,t)}</td></tr>`}).join("")}</table></div>`}
-function render(){if(!$("#out"))return;L=[];
-document.querySelectorAll("#days [data-d]").forEach(b=>b.className=b.dataset.d===f.d?"on":"o");
-const q=f.q.toLowerCase(),fe=roster.filter(e=>(!f.dept||e.dept===f.dept)&&(!f.shift||e.shift===f.shift)&&(!f.type||e.type===f.type)&&(!f.dl||e.dl===f.dl)&&(!q||(e.id+e.name).toLowerCase().includes(q)));
-const by=k=>[...new Set(fe.map(e=>e[k]||"-"))].sort().map(v=>[v,fe.filter(e=>(e[k]||"-")===v)]);
-const done=fe.filter(e=>resp[e.id]),pend=fe.filter(e=>!resp[e.id]),c=cnt(fe,f.d),t=fe.length;
-const types=by("type"),shifts=by("shift").map(x=>x[0]);
-const kp=(n,es,x)=>`<div><small>${n}</small><b><a class=lk data-i="${L.push(es)-1}">${es.length}</a></b><small>${t?Math.round(es.length/t*100):0}%</small></div>`;
-const wb=Object.entries(ST).map(([k,v])=>[v,c[k]]);
-const lvs=[...LV,"ไม่ระบุ"].map(k=>[k,c.leave.filter(e=>(resp[e.id].lv?.[f.d]||"ไม่ระบุ")===k)]);
-const sec=(h,b)=>`<div class=card><h2>${h}</h2>${b}</div>`;
-$("#out").innerHTML=`<div class=kpi>${kp("พนักงานทั้งหมด",fe)}${kp("ตอบแล้ว",done)}${kp("ยังไม่ตอบ",pend)}${kp("ทำงาน ("+DAYS.find(x=>x[0]===f.d)[1]+")",c.work)}</div><div class=grid>
-${sec("Daily Workforce Summary",tbl("วันที่",DAYS.map(([d,l])=>[l,fe,d])))}
-${sec("Shift Summary",tbl("กะ",by("shift")))}
-${sec("DL / IDL Summary",tbl("DL / IDL",by("dl")))}
-${sec("Type × Shift (ทำงาน / ทั้งหมด)",`<div class=sc><table><tr><th>ประเภท</th>${shifts.map(s=>`<th>${esc(s)}</th>`).join("")}</tr>${types.map(([k,es])=>`<tr><td>${esc(k)}</td>${shifts.map(s=>{const g=es.filter(e=>(e.shift||"-")===s),w=g.filter(e=>stat(e,f.d)==="work");return `<td><a class=lk data-i="${L.push(w)-1}">${w.length}</a> / ${g.length}</td>`}).join("")}</tr>`).join("")}</table></div>`)}
-${sec("Department Summary",tbl("แผนก",by("dept")))}
-${sec("Working Breakdown",`<div class=sc><table><tr><th>รูปแบบ</th><th>จำนวน</th></tr>${wb.map(([k,es])=>`<tr><td>${k}</td>${cell(es,t)}</tr>`).join("")}</table></div>`)}
-${sec("Leave Type Breakdown",`<div class=sc><table><tr><th>ประเภทการลา</th><th>จำนวน</th></tr>${lvs.map(([k,es])=>`<tr><td>${k}</td>${cell(es,c.leave.length)}</tr>`).join("")}</table></div>`)}
-${sec("Pending Survey / Not Submitted ("+pend.length+")",`<div class=sc style="max-height:320px;overflow:auto">${list(pend,1)}</div>`)}</div>`;
-document.querySelectorAll("#out a.lk").forEach(a=>a.onclick=()=>{const es=L[a.dataset.i];$("#md").innerHTML=`<div><div class=row style="justify-content:space-between"><h2>รายชื่อพนักงาน (${es.length})</h2><button class=o id=mc>ปิด</button></div><div class=sc>${list(es)}</div></div>`;$("#md").style.display="flex";$("#mc").onclick=()=>$("#md").style.display="none"})}
-const list=(es,p)=>`<table><tr><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th>กะ</th>${p?"":"<th>สถานะ</th>"}</tr>${es.map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.name)}</td><td>${esc(e.dept)}</td><td>${esc(e.shift)}</td>${p?"":`<td>${ST[stat(e,f.d)]}</td>`}</tr>`).join("")}</table>`;
-async function exp(){const rows=roster.map(e=>{const r=resp[e.id],o={"Employee ID":e.id,"Employee Name":e.name,Department:e.dept,Section:e.section,"Employee Type":e.type,"DL / IDL":e.dl,Shift:e.shift};
- DAYS.forEach(([d,,en])=>{const s=r?.days?.[d];o[en]=ST[s]||"ยังไม่ตอบ";o[en+" Leave Type"]=s==="leave"?(r.lv?.[d]||""):""});
- o["Submission Status"]=r?"Submitted":"Not Submitted";o["Submission Date / Time"]=r?new Date(r.ts).toLocaleString("th-TH"):"";return o});
- const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"Survey");
- try{const b=new Blob([XLSX.write(wb,{type:"array",bookType:"xlsx"})],{type:"application/octet-stream"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Holiday_Survey_4-7Dec2026.xlsx";a.click()}catch(e){alert("ไม่สามารถดาวน์โหลดได้")}}
-async function put(list){const m=$("#im");m.textContent="กำลังนำเข้า "+list.length+" รายการ…";try{for(let i=0;i<list.length;i+=20)await Promise.all(list.slice(i,i+20).map(x=>db.doc("roster/"+x.id).set(x)));m.textContent="นำเข้าสำเร็จ "+list.length+" รายการ"}catch(e){m.textContent="นำเข้าไม่สำเร็จ (ต้องมีสิทธิ์ผู้ดูแล)"}}
-async function imp(file){const wb=XLSX.read(await file.arrayBuffer()),sh=wb.Sheets[wb.SheetNames[0]],A=XLSX.utils.sheet_to_json(sh,{header:1,defval:""});if(String(A[0]?.[0]).includes("員工編號")){const s=v=>String(v??"").replace(/\s+/g," ").trim();return put(A.slice(1).map(r=>({id:s(r[0]),name:s(r[1]),dept:s(r[3]),section:s(r[6])||s(r[5]),type:s(r[4]),dl:/IDL/.test(r[9])?"IDL":"DL",shift:s(r[8])})).filter(x=>x.id))}const rows=XLSX.utils.sheet_to_json(sh,{defval:""});
- const g=(r,...ks)=>{for(const k of ks){const kk=Object.keys(r).find(x=>x.trim().toLowerCase()===k);if(kk)return String(r[kk]).trim()}return""};
- put(rows.map(r=>({id:g(r,"employee id","รหัสพนักงาน"),name:g(r,"employee name","ชื่อ"),dept:g(r,"department","แผนก"),section:g(r,"section","หน่วยงาน"),type:g(r,"employee type","ประเภทพนักงาน"),dl:g(r,"dl / idl","dl/idl","dl"),shift:g(r,"shift","กะ")})).filter(x=>x.id))}
-function demo(){const D=["Production","QA","Maintenance","Warehouse","HR"],T=["Permanent","Contract","Subcontract"],S=["Day","A","B"];
- put(Array.from({length:40},(_,i)=>({id:"U"+String(i+1).padStart(4,"0"),name:"พนักงานตัวอย่าง "+(i+1),dept:D[i%5],section:D[i%5]+"-"+(i%2+1),type:T[i%3],dl:i%4?"DL":"IDL",shift:S[i%3]})))}
+async function api(b){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});
+  return r.json();
+}
+const M=(h,e)=>{const m=$('#msg');if(m){m.innerHTML=h;m.className='msg'+(e?' e':'')}};
+
+function shell(inner){
+  $('#app').innerHTML=`<div class="hd"><p class="co">UNITECH PCB (THAILAND) CO., LTD.</p>
+  <h1>🌿 แบบสำรวจการเข้างานและความประสงค์ทำงานวันหยุด</h1>
+  <p>假日出勤意願調查 · အားလပ်ရက် အလုပ်ဆင်းလိုမှု စစ်တမ်း</p>
+  <p>📅 4–7 ธ.ค. 2569 (2026) · 12/4–12/7 · ဒီဇင်ဘာ ၄–၇</p></div>${inner}`;
+}
+
+function start(){
+  shell(`<div class="card"><p>บริษัทขอสำรวจความประสงค์ในการเข้างานช่วงวันที่ 4–7 ธันวาคม 2569 เพื่อใช้วางแผนกำลังคนในแต่ละแผนกและแต่ละกะ กรุณาเลือกให้ตรงกับความประสงค์จริงของท่าน</p>
+  <p><small>公司調查12月4日至7日的出勤意願，用於各部門及各班別的人力規劃，請依實際意願填寫。</small></p>
+  <p><small>ဌာနနှင့် အဆိုင်းအလိုက် လူအင်အားစီစဉ်ရန် ဒီဇင်ဘာ ၄ မှ ၇ ရက်အထိ အလုပ်ဆင်းလိုမှုကို မေးမြန်းခြင်းဖြစ်ပါသည်။ မိမိ၏ ဆန္ဒအမှန်အတိုင်း ရွေးချယ်ပေးပါ။</small></p></div>
+  <div class="card"><h2>${T('กรอกรหัสพนักงาน','請輸入員工編號','ဝန်ထမ်းကုဒ် ထည့်ပါ')}</h2>
+  <div class="idrow"><input id="eid" inputmode="numeric" placeholder="Employee ID" autocomplete="off"><button id="nx">ถัดไป →</button></div>
+  <p id="msg" class="msg"></p></div>`);
+  $('#nx').onclick=look;$('#eid').onkeydown=e=>{if(e.key==='Enter')look()};$('#eid').focus();
+}
+
+async function look(){
+  const id=$('#eid').value.trim().replace(/\s+/g,'').toUpperCase();
+  if(!id){M(T('กรุณากรอกรหัสพนักงาน','請輸入員工編號','ဝန်ထမ်းကုဒ် ထည့်ပါ'),1);return}
+  $('#nx').disabled=true;M('⏳ กำลังค้นหา... 查詢中...');
+  try{
+    const j=await api({action:'lookup',id});
+    if(!j.ok){M(T('ไม่พบรหัสพนักงานนี้ กรุณาตรวจสอบอีกครั้ง หรือติดต่อฝ่าย HR','查無此員工編號，請再確認或洽人資','ဝန်ထမ်းကုဒ် မတွေ့ပါ၊ ပြန်စစ်ပါ သို့မဟုတ် HR ကို ဆက်သွယ်ပါ'),1);$('#nx').disabled=false;return}
+    EMP=j.emp;OLD=j.days||{};REM=j.remark||'';LAST=j.last||'';form();
+  }catch(e){M(T('เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่','連線失敗，請重試','ချိတ်ဆက်မရပါ၊ ပြန်ကြိုးစားပါ'),1);$('#nx').disabled=false}
+}
+
+function info(){
+  return `<div class="info"><span>รหัส 編號</span><b>${E(EMP.id)}</b><span>ชื่อ 姓名</span><b>${E(EMP.name)}</b>
+  <span>แผนก 部門</span><div>${E(EMP.dept)}${EMP.section&&EMP.section!=='-'?' · '+E(EMP.section):''}</div><span>กะ 班別</span><div>${E(EMP.shift)}</div></div>`;
+}
+
+function form(){
+  const opts=v=>`<option value="">— เลือก / 請選擇 / ရွေးချယ်ပါ —</option>`+Object.keys(OPT).map(k=>`<option value="${k}"${v===k?' selected':''}>${E(lab(k))}</option>`).join('');
+  shell(`<div class="card">${info()}
+  ${LAST?`<p class="msg">✏️ ท่านเคยบันทึกแล้วเมื่อ ${E(LAST)} — แก้ไขได้ · 已填寫過，可修改 · ပြင်ဆင်နိုင်ပါသည်</p>`:''}
+  <h2>${T('เลือกความประสงค์ในแต่ละวัน','請選擇每日出勤意願','နေ့အလိုက် ရွေးချယ်ပါ')}</h2>
+  ${DAYS.map((x,i)=>`<div class="day"><b>${x.th}${x.tag?`<span class="tag">${x.tag}</span>`:''}</b><small>${x.zh} · ${x.my}</small>
+   <select data-d="${x.d}">${opts(OLD[x.d]||'')}</select>
+   ${i===0?'<button class="lnk" id="all" type="button">↧ ใช้คำตอบนี้กับทุกวัน · 套用至全部日期 · နေ့အားလုံးသို့ ကူးမည်</button>':''}</div>`).join('')}
+  <h2 style="margin-top:12px">หมายเหตุ (ถ้ามี) <small>備註 · မှတ်ချက်</small></h2>
+  <textarea id="rm" rows="2" maxlength="300" placeholder="เช่น เหตุผลการลา / 例：請假原因">${E(REM)}</textarea>
+  <div class="btns"><button id="sv">💾 บันทึก · 保存 · သိမ်းမည်</button><button class="g" id="bk">← เปลี่ยนรหัส</button></div>
+  <p id="msg" class="msg"></p></div>`);
+  $('#all').onclick=()=>{const v=$('select[data-d]').value;if(!v)return;document.querySelectorAll('select[data-d]').forEach(s=>s.value=v)};
+  $('#bk').onclick=start;$('#sv').onclick=save;
+}
+
+async function save(){
+  const days={};let miss=0;
+  document.querySelectorAll('select[data-d]').forEach(s=>{days[s.dataset.d]=s.value;if(!s.value){miss=1;s.style.borderColor='var(--err)'}else s.style.borderColor=''});
+  if(miss){M(T('กรุณาเลือกให้ครบทุกวัน','請選擇每一天','နေ့တိုင်းကို ရွေးချယ်ပါ'),1);return}
+  const remark=$('#rm').value.trim();
+  $('#sv').disabled=true;M('⏳ กำลังบันทึก... 保存中...');
+  try{
+    const j=await api({action:'save',id:EMP.id,days,remark});
+    if(!j.ok)throw 0;
+    OLD=days;REM=remark;LAST=j.last||'';done();
+  }catch(e){$('#sv').disabled=false;M(T('บันทึกไม่สำเร็จ กรุณาลองใหม่','保存失敗，請重試','သိမ်းမရပါ၊ ပြန်ကြိုးစားပါ'),1)}
+}
+
+function done(){
+  shell(`<div class="card"><p class="ok">✅</p><h2 style="text-align:center">${T('บันทึกเรียบร้อย ขอบคุณค่ะ','已保存，謝謝！','သိမ်းဆည်းပြီးပါပြီ၊ ကျေးဇူးတင်ပါသည်')}</h2>
+  ${info()}<div class="sum">${DAYS.map(x=>`<div><span>${x.th}</span><b>${E(OPT[OLD[x.d]][0])}</b></div>`).join('')}${REM?`<div><span>หมายเหตุ</span><span>${E(REM)}</span></div>`:''}</div>
+  <p class="msg">🕒 ${E(LAST)} · หากต้องการเปลี่ยนแปลง กรอกรหัสใหม่เพื่อแก้ไขได้ · 如需更改可重新輸入編號修改 · ပြင်လိုပါက ကုဒ်ပြန်ထည့်ပါ</p>
+  <div class="btns"><button class="g" id="ed">✏️ แก้ไข · 修改</button><button class="g" id="nw">🔁 กรอกรหัสอื่น · 其他員工</button></div></div>`);
+  $('#ed').onclick=form;$('#nw').onclick=start;
+}
+
+start();
 </script></body></html>
