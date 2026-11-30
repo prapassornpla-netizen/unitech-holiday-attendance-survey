@@ -1,6 +1,8 @@
 <!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>Unitech PCB – แบบสำรวจการเข้างานวันหยุด 4–7 ธ.ค. 2026</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f1faf3;--card:#fff;--tx:#1f2d24;--pri:#3f9b5e;--soft:#dff3e5;--ln:#cfe6d6;--w:#2e9e62;--n:#c9677f;--l:#e0a33a;--p:#9aa3ad;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14211a;--card:#1d2d23;--tx:#e8f3ec;--soft:#27402f;--ln:#34503c}}
@@ -33,10 +35,15 @@ const ST={work:"ทำงาน",no:"ไม่ทำงาน",leave:"ลา",pe
 const LV=["ลาพักร้อน","ลากิจ","ลาป่วย","อื่น ๆ"];
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let db=null,roster=[],resp={},unsubs=[];
-(async()=>{try{db=await claude.use("db")}catch(e){}route()})();
+/* >>> วางค่า firebaseConfig ของคุณตรงนี้ (แทนที่ค่าว่าง) <<< */
+const FB={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+try{if(FB.projectId){firebase.initializeApp(FB);const fs=firebase.firestore();
+db={doc:p=>{const r=fs.doc(p);return{get:async()=>{const x=await r.get();return{exists:x.exists,data:()=>x.data()}},set:d=>r.set(d),delete:()=>r.delete()}},
+collection:p=>({onSnapshot:(n,e)=>fs.collection(p).onSnapshot(x=>n({docs:x.docs.map(d=>({id:d.id,data:()=>d.data()}))}),e)})}}}catch(e){}
+route();
 addEventListener("hashchange",route);
 function route(){unsubs.forEach(u=>u());unsubs=[];$("#md").style.display="none";watch(location.hash==="#admin"||location.hash==="#manage");
- if(!db){$("#app").innerHTML='<div class=wrap><div class=card>ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาเปิดลิงก์ผ่านบัญชีที่ได้รับสิทธิ์ แล้วลองใหม่</div></div>';return}
+ if(!db){$("#app").innerHTML='<div class=wrap><div class=card>ยังไม่ได้ตั้งค่าฐานข้อมูล (Firebase) หรือเชื่อมต่อไม่ได้ กรุณาติดต่อ HR</div></div>';return}
  location.hash==="#admin"?gate(dash):location.hash==="#manage"?gate(manage,1):survey()}
 
 /* ---------- HR bilingual 繁中 / EN ---------- */
@@ -126,7 +133,7 @@ async function exp(){const rows=roster.map(e=>{const r=resp[e.id],o={"Employee I
  DAYS.forEach(([d,,en])=>{const s=r?.days?.[d];o[en]=ST[s]||"ยังไม่ตอบ";o[en+" Leave Type"]=s==="leave"?(r.lv?.[d]||""):""});
  o["Submission Status"]=r?"Submitted":"Not Submitted";o["Submission Date / Time"]=r?new Date(r.ts).toLocaleString("th-TH"):"";return o});
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),"Survey");
- try{const dl=await claude.use("downloads");if(!dl)throw 0;await dl.save({filename:"Holiday_Survey_4-7Dec2026.xlsx",data:XLSX.write(wb,{type:"array",bookType:"xlsx"})})}catch(e){if(e&&e.code!=="declined")alert("ไม่สามารถดาวน์โหลดได้ในมุมมองนี้")}}
+ try{const b=new Blob([XLSX.write(wb,{type:"array",bookType:"xlsx"})],{type:"application/octet-stream"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="Holiday_Survey_4-7Dec2026.xlsx";a.click()}catch(e){alert("ไม่สามารถดาวน์โหลดได้")}}
 async function put(list){const m=$("#im");m.textContent="กำลังนำเข้า "+list.length+" รายการ…";try{for(let i=0;i<list.length;i+=20)await Promise.all(list.slice(i,i+20).map(x=>db.doc("roster/"+x.id).set(x)));m.textContent="นำเข้าสำเร็จ "+list.length+" รายการ"}catch(e){m.textContent="นำเข้าไม่สำเร็จ (ต้องมีสิทธิ์ผู้ดูแล)"}}
 async function imp(file){const wb=XLSX.read(await file.arrayBuffer()),sh=wb.Sheets[wb.SheetNames[0]],A=XLSX.utils.sheet_to_json(sh,{header:1,defval:""});if(String(A[0]?.[0]).includes("員工編號")){const s=v=>String(v??"").replace(/\s+/g," ").trim();return put(A.slice(1).map(r=>({id:s(r[0]),name:s(r[1]),dept:s(r[3]),section:s(r[6])||s(r[5]),type:s(r[4]),dl:/IDL/.test(r[9])?"IDL":"DL",shift:s(r[8])})).filter(x=>x.id))}const rows=XLSX.utils.sheet_to_json(sh,{defval:""});
  const g=(r,...ks)=>{for(const k of ks){const kk=Object.keys(r).find(x=>x.trim().toLowerCase()===k);if(kk)return String(r[kk]).trim()}return""};
